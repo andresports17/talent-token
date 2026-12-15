@@ -1,0 +1,12 @@
+{
+  "_notice": "FICTIONAL milestone spec for testing.",
+  "title": "FICTIONAL: 20+ league goals in one season",
+  "category": "athletics",
+  "talent_ref": "FICT-T-001",
+  "achieved_on": "2025-11",
+  "evidence": [
+    {"type": "match_report", "file": "evidence/match_report.txt"},
+    {"type": "club_letter", "issuer": "Fictional FC", "file": "evidence/club_letter.txt"},
+    {"type": "video_link", "uri": "https://example.org/fictional-highlights"}
+  ]
+}

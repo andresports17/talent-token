@@ -1,0 +1,43 @@
+{
+  "network": "base-sepolia",
+  "chainId": 84532,
+  "JourneyPass": "0xdbF03B407c01E7cD3CBea99509d93f8DDDC8C6FB",
+  "demoAthleteId": 1,
+  "verifier": "0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359",
+  "deployer": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed",
+  "script": "DeployJourneyDemo.s.sol",
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "timestamp": "2026-12-15T12:00:00Z",
+  "transactions": [
+    {
+      "hash": "0x0101010101010101010101010101010101010101010101010101010101010101",
+      "type": "CREATE",
+      "contractName": "JourneyPass",
+      "contractAddress": "0xdbF03B407c01E7cD3CBea99509d93f8DDDC8C6FB"
+    },
+    {
+      "hash": "0x0202020202020202020202020202020202020202020202020202020202020202",
+      "type": "CALL",
+      "contractName": "JourneyPass",
+      "function": "createDemoAthlete(string,string,string)"
+    },
+    {
+      "hash": "0x0303030303030303030303030303030303030303030303030303030303030303",
+      "type": "CALL",
+      "contractName": "JourneyPass",
+      "function": "proposeMilestone(uint256,string,string,bytes32)"
+    },
+    {
+      "hash": "0x0404040404040404040404040404040404040404040404040404040404040404",
+      "type": "CALL",
+      "contractName": "JourneyPass",
+      "function": "proposeMilestone(uint256,string,string,bytes32)"
+    },
+    {
+      "hash": "0x0505050505050505050505050505050505050505050505050505050505050505",
+      "type": "CALL",
+      "contractName": "JourneyPass",
+      "function": "proposeMilestone(uint256,string,string,bytes32)"
+    }
+  ]
+}

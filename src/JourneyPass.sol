@@ -32,6 +32,15 @@ contract JourneyPass is ERC721, AccessControl {
         Rejected
     }
 
+    /// @notice Kind of talent a profile represents. Order is part of the ABI (0..4); append only.
+    enum TalentCategory {
+        Athletics,
+        AcademicsProfessions,
+        Entrepreneurship,
+        CreativeTalent,
+        LeadershipService
+    }
+
     struct Athlete {
         bool exists;
         bool open; // new claims allowed
@@ -72,6 +81,9 @@ contract JourneyPass is ERC721, AccessControl {
     mapping(uint256 tokenId => Pass) internal _passes;
     mapping(uint256 athleteId => mapping(address => uint256)) public passOf;
     mapping(uint256 registryTalentId => uint256) public athleteIdOfTalent;
+    /// @dev Kept outside `Athlete` so the struct ABI read by the website does not change.
+    ///      Unset entries default to Athletics (0).
+    mapping(uint256 => TalentCategory) internal _category;
 
     event AthleteCreated(uint256 indexed athleteId, bool demo, uint256 registryTalentId, string name);
     event ProfileUpdated(uint256 indexed athleteId, string profileURI);
@@ -79,6 +91,7 @@ contract JourneyPass is ERC721, AccessControl {
     event PassClaimed(uint256 indexed athleteId, address indexed supporter, uint256 indexed tokenId, uint32 serial);
     event MilestoneProposed(uint256 indexed athleteId, uint256 indexed index, string title, string proofURI, bytes32 proofHash);
     event MilestoneDecided(uint256 indexed athleteId, uint256 indexed index, MilestoneStatus status, string note);
+    event CategorySet(uint256 indexed athleteId, uint8 category);
     /// @dev ERC-5192
     event Locked(uint256 tokenId);
 
@@ -94,9 +107,11 @@ contract JourneyPass is ERC721, AccessControl {
     error UnknownMilestone(uint256 index);
     error NotProposed(uint256 index);
     error Soulbound();
+    error SameAdminAndVerifier();
 
     constructor(address admin, address verifier, TalentRegistry registry_) ERC721("Talent Journey Pass", "JOURNEY") {
         if (admin == address(0) || verifier == address(0)) revert ZeroAddress();
+        if (admin == verifier) revert SameAdminAndVerifier();
         registry = registry_;
         _grantRole(DEFAULT_ADMIN_ROLE, admin);
         _grantRole(VERIFIER_ROLE, verifier);
@@ -135,6 +150,13 @@ contract JourneyPass is ERC721, AccessControl {
     function setClaimsOpen(uint256 athleteId, bool open) external onlyRole(DEFAULT_ADMIN_ROLE) {
         _athlete(athleteId).open = open;
         emit ClaimsOpen(athleteId, open);
+    }
+
+    /// @notice Label the kind of talent (athletics, academics, business, creative, leadership).
+    function setCategory(uint256 athleteId, TalentCategory category) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        _athlete(athleteId);
+        _category[athleteId] = category;
+        emit CategorySet(athleteId, uint8(category));
     }
 
     // ------------------------------------------------------------------ supporters
@@ -196,6 +218,13 @@ contract JourneyPass is ERC721, AccessControl {
 
     function athlete(uint256 athleteId) external view returns (Athlete memory) {
         return _athletes[athleteId];
+    }
+
+    /// @notice Talent category as a number: 0 Athletics, 1 Academics & Professions,
+    ///         2 Entrepreneurship, 3 Creative Talent, 4 Leadership & Service.
+    function athleteCategory(uint256 athleteId) external view returns (uint8) {
+        _athlete(athleteId);
+        return uint8(_category[athleteId]);
     }
 
     function milestoneCount(uint256 athleteId) external view returns (uint256) {
@@ -260,7 +289,10 @@ contract JourneyPass is ERC721, AccessControl {
             milestonesWitnessed(tokenId).toString(),
             "}]}"
         );
-        return string.concat("data:application/json;base64,", Base64.encode(bytes(string.concat(head, attrs, tail))));
+        return string.concat(
+            "data:application/json;base64,",
+            Base64.encode(bytes(string.concat(head, attrs, _categoryAttr(p.athleteId), tail)))
+        );
     }
 
     function supportsInterface(bytes4 interfaceId) public view override(ERC721, AccessControl) returns (bool) {
@@ -298,6 +330,19 @@ contract JourneyPass is ERC721, AccessControl {
         m.decidedAt = uint64(block.timestamp);
         m.note = note;
         emit MilestoneDecided(athleteId, index, status, note);
+    }
+
+    /// @dev Fixed strings only, so the JSON stays valid.
+    function _categoryAttr(uint256 athleteId) internal view returns (string memory) {
+        return string.concat('{"trait_type":"Category","value":"', _categoryName(_category[athleteId]), '"},');
+    }
+
+    function _categoryName(TalentCategory c) internal pure returns (string memory) {
+        if (c == TalentCategory.AcademicsProfessions) return "Academics & Professions";
+        if (c == TalentCategory.Entrepreneurship) return "Entrepreneurship";
+        if (c == TalentCategory.CreativeTalent) return "Creative Talent";
+        if (c == TalentCategory.LeadershipService) return "Leadership & Service";
+        return "Athletics";
     }
 
     function _athlete(uint256 athleteId) internal view returns (Athlete storage a) {

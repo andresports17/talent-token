@@ -1,0 +1,15 @@
+{
+  "_notice": "FICTIONAL sample sponsorship ledger for testing only. Not real sponsors or people.",
+  "commitments": [
+    {"commitment_id": "FICT-SP-1", "sponsor": "Fictional Sports Drinks Co", "beneficiary_role": "academy",
+     "beneficiary_id": "FICT-ACADEMY", "amount": "3000.00", "due_date": "2026-06-30", "signed": true},
+    {"commitment_id": "FICT-SP-2", "sponsor": "Fictional Boot Brand", "beneficiary_role": "talent",
+     "beneficiary_id": "FICT-TALENT-001", "amount": "1200.00", "due_date": "2027-01-31", "signed": true}
+  ],
+  "payments": [
+    {"payment_id": "FICT-PAY-1", "commitment_id": "FICT-SP-1", "amount": "1500.00", "date": "2026-03-01"},
+    {"payment_id": "FICT-PAY-2", "commitment_id": "FICT-SP-2", "amount": "1200.00", "date": "2026-02-01"},
+    {"payment_id": "FICT-PAY-2", "commitment_id": "FICT-SP-2", "amount": "1200.00", "date": "2026-02-01"},
+    {"payment_id": "FICT-PAY-3", "commitment_id": "FICT-SP-9", "amount": "100.00", "date": "2026-02-01"}
+  ]
+}

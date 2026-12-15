@@ -1,0 +1,16 @@
+{
+  "_notice": "FICTIONAL sample agreement for testing only. Not a real person or contract.",
+  "agreement_id": "FICT-AGR-001",
+  "participant_id": "FICT-TALENT-001",
+  "participant_role": "talent",
+  "income_type": "merchandise",
+  "signed": true,
+  "signed_date": "2026-01-02",
+  "start_date": "2026-01-01",
+  "end_date": "2026-12-31",
+  "campaigns": ["FICTIONAL-Scarf-Launch"],
+  "royalty_per_unit": "8.00",
+  "percent_of_net_revenue": "0",
+  "minimum_fee": "500.00",
+  "cap": "5000.00"
+}

@@ -28,3 +28,18 @@ jobs:
 
       - name: Economic model
         run: python3 model/talent_model.py
+
+  python-tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pytest
+        run: python -m pip install pytest
+
+      - name: Test off-chain tools (commercial accounting, milestones & privacy)
+        run: python3 -m pytest tools -q

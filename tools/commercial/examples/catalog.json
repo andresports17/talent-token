@@ -1,0 +1,8 @@
+{
+  "_notice": "FICTIONAL sample data for testing only. Not real products, prices or people.",
+  "skus": {
+    "TT-SCARF": {"description": "Talent Token supporter scarf (fictional)", "line": "talent_token"},
+    "ASA-JERSEY": {"description": "Academy training jersey (fictional)", "line": "academy"},
+    "ASA-BALL": {"description": "Academy size-5 ball (fictional)", "line": "academy"}
+  }
+}

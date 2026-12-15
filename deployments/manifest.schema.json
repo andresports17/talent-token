@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "deployments/manifest.schema.json",
+  "title": "Talent Token deployment record (Base Sepolia only)",
+  "description": "Written by tools/release/build_manifest.py and checked by tools/release/manifest.py, which is the source of truth (it also checks EIP-55 checksums, verifier != deployer, and on-chain code/receipts with --rpc).",
+  "type": "object",
+  "required": [
+    "network",
+    "chainId",
+    "JourneyPass",
+    "demoAthleteId",
+    "verifier"
+  ],
+  "properties": {
+    "network": {
+      "const": "base-sepolia"
+    },
+    "chainId": {
+      "const": 84532
+    },
+    "JourneyPass": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{40}$",
+      "not": {
+        "pattern": "^0x0{40}$"
+      }
+    },
+    "demoAthleteId": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "verifier": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{40}$",
+      "not": {
+        "pattern": "^0x0{40}$"
+      }
+    },
+    "deployer": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{40}$",
+      "not": {
+        "pattern": "^0x0{40}$"
+      }
+    },
+    "script": {
+      "type": "string"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{7,40}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "transactions": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{64}$"
+          },
+          {
+            "type": "object",
+            "required": [
+              "hash"
+            ],
+            "properties": {
+              "hash": {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{64}$"
+              },
+              "type": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "contractName": {
+                "type": "string"
+              },
+              "contractAddress": {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{40}$",
+                "not": {
+                  "pattern": "^0x0{40}$"
+                }
+              },
+              "function": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "patternProperties": {
+    "^[A-Z][A-Za-z0-9_]*$": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{40}$",
+      "not": {
+        "pattern": "^0x0{40}$"
+      }
+    }
+  }
+}

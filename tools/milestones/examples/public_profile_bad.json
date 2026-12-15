@@ -1,0 +1,9 @@
+{
+  "talent_ref": "FICT-T-001",
+  "display_name": "Fictional Striker",
+  "category": "athletics",
+  "email": "fictional.striker@example.com",
+  "bio": "FICTIONAL. Text me on +1 555-010-0199. Born on 2000-05-20. I live at 42 Example Oak Street.",
+  "home": {"lat": 26.12345, "lng": -80.12345},
+  "notes": "passport no. X12345678, training spot 26.1234, -80.1234"
+}

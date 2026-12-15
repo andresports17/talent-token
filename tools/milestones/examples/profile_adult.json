@@ -1,0 +1,21 @@
+{
+  "_notice": "FICTIONAL test profile. Not a real person.",
+  "schema_version": 1,
+  "talent_id": "FICT-T-001",
+  "display_name": "Fictional Striker",
+  "category": "athletics",
+  "level": "regional",
+  "wallet": "0x00000000000000000000000000000000000000a1",
+  "date_of_birth": "2000-05-20",
+  "public_profile": {
+    "schema_version": 1,
+    "talent_ref": "FICT-T-001",
+    "display_name": "Fictional Striker",
+    "category": "athletics",
+    "level": "regional",
+    "country": "US",
+    "headline": "FICTIONAL demo athlete - forward",
+    "bio": "FICTIONAL profile used for testing. Scored 21 goals in the 2025 season.",
+    "links": [{"label": "Highlights", "url": "https://example.org/fictional-highlights"}]
+  }
+}

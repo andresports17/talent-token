@@ -1,10 +1,17 @@
 name: website
 
 # Publishes web/ to GitHub Pages (Settings -> Pages -> Source: GitHub Actions).
+# Runs when web/ or deployments/ change on main, after a successful deploy-journey-demo
+# run (its bot commit does not trigger workflows by itself), or by hand (Run workflow).
+# If deployments/base-sepolia.json exists and passes validation, it is published as
+# web/deployment.json so the page switches from preview to live.
 on:
   push:
     branches: [main]
     paths: ["web/**", "deployments/**"]
+  workflow_run:
+    workflows: [deploy-journey-demo]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -18,12 +25,22 @@ concurrency:
 
 jobs:
   publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Include the Base Sepolia deployment record
+        run: |
+          if [ -f deployments/base-sepolia.json ]; then
+            python3 tools/release/manifest.py deployments/base-sepolia.json
+            cp deployments/base-sepolia.json web/deployment.json
+            echo "Published deployment.json (live mode)."
+          else
+            echo "No deployments/base-sepolia.json yet; the site stays in preview mode."
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

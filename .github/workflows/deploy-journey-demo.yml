@@ -4,7 +4,8 @@ name: deploy-journey-demo
 # Needs two settings in the repo (Settings -> Secrets and variables -> Actions), set by the owner:
 #   secret   DEMO_DEPLOYER_KEY   a THROWAWAY testnet wallet holding Base Sepolia test ETH only
 #   variable JOURNEY_VERIFIER    the verifier wallet address (must differ from the deployer)
-# Base Sepolia only. Never put a wallet that holds real funds here.
+# Base Sepolia (chainId 84532) only. Never put a wallet that holds real funds here.
+# Step-by-step guide for the owner: docs/RUNBOOK_TESTNET.md
 
 on:
   workflow_dispatch:
@@ -12,35 +13,94 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: deploy-journey-demo
+  cancel-in-progress: false
+
+env:
+  BASE_SEPOLIA_RPC_URL: https://sepolia.base.org
+  BROADCAST_FILE: broadcast/DeployJourneyDemo.s.sol/84532/run-latest.json
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: foundry-rs/foundry-toolchain@v1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Release tools self-test
+        run: |
+          python3 -m pip install --quiet pytest
+          python3 -m pytest tools/release -q
+
       - name: Install dependencies
         run: forge install foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts@v5.1.0 --no-git
+
       - name: Test first
         run: forge test --mc JourneyPassTest
-      - name: Deploy to Base Sepolia
+
+      - name: Guard - Base Sepolia only, settings present, wallets separate and funded
         env:
-          BASE_SEPOLIA_RPC_URL: https://sepolia.base.org
           VERIFIER: ${{ vars.JOURNEY_VERIFIER }}
           DEMO_DEPLOYER_KEY: ${{ secrets.DEMO_DEPLOYER_KEY }}
         run: |
-          test -n "$DEMO_DEPLOYER_KEY" || { echo "::error::Set the DEMO_DEPLOYER_KEY secret"; exit 1; }
-          test -n "$VERIFIER" || { echo "::error::Set the JOURNEY_VERIFIER variable"; exit 1; }
+          test -n "$DEMO_DEPLOYER_KEY" || { echo "::error::Set the DEMO_DEPLOYER_KEY secret (see docs/RUNBOOK_TESTNET.md)"; exit 1; }
+          test -n "$VERIFIER" || { echo "::error::Set the JOURNEY_VERIFIER variable (see docs/RUNBOOK_TESTNET.md)"; exit 1; }
+          # Public address only; the key never leaves this step's memory and is never printed.
+          DEPLOYER=$(cast wallet address --private-key "$DEMO_DEPLOYER_KEY") \
+            || { echo "::error::DEMO_DEPLOYER_KEY is not a valid private key"; exit 1; }
+          echo "Deployer (admin) wallet: $DEPLOYER"
+          python3 tools/release/chain_guard.py --rpc "$BASE_SEPOLIA_RPC_URL" \
+            --verifier "$VERIFIER" --deployer "$DEPLOYER" --min-balance-wei 1 \
+            || { echo "::error::Pre-deploy guard refused. Nothing was deployed."; exit 1; }
+
+      - name: Deploy to Base Sepolia
+        env:
+          VERIFIER: ${{ vars.JOURNEY_VERIFIER }}
+          DEMO_DEPLOYER_KEY: ${{ secrets.DEMO_DEPLOYER_KEY }}
+        run: |
           forge script script/DeployJourneyDemo.s.sol --rpc-url "$BASE_SEPOLIA_RPC_URL" \
             --private-key "$DEMO_DEPLOYER_KEY" --broadcast --slow
+
+      - name: Build deployment record
+        env:
+          VERIFIER: ${{ vars.JOURNEY_VERIFIER }}
+        run: |
+          python3 tools/release/build_manifest.py "$BROADCAST_FILE" \
+            --verifier "$VERIFIER" --commit "$GITHUB_SHA" --out deployments/base-sepolia.json
+
+      - name: Validate deployment record (offline, then against Base Sepolia)
+        run: |
+          python3 tools/release/manifest.py deployments/base-sepolia.json --strict-checksum
+          python3 tools/release/manifest.py deployments/base-sepolia.json --strict-checksum \
+            --rpc "$BASE_SEPOLIA_RPC_URL" --retries 20 --retry-delay 6
+
+      - name: Keep a copy of the record and broadcast log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: base-sepolia-deployment
+          path: |
+            deployments/base-sepolia.json
+            ${{ env.BROADCAST_FILE }}
+          if-no-files-found: ignore
+
       - name: Record addresses
         run: |
-          ADDR=$(jq -r '.transactions[] | select(.contractName=="JourneyPass" and .transactionType=="CREATE") | .contractAddress' \
-            broadcast/DeployJourneyDemo.s.sol/84532/run-latest.json | head -1)
-          mkdir -p deployments
-          printf '{\n  "network": "base-sepolia",\n  "chainId": 84532,\n  "JourneyPass": "%s",\n  "demoAthleteId": 1,\n  "verifier": "%s"\n}\n' "$ADDR" "${{ vars.JOURNEY_VERIFIER }}" > deployments/base-sepolia.json
           cp deployments/base-sepolia.json web/deployment.json
-          echo "### JourneyPass deployed: [$ADDR](https://sepolia.basescan.org/address/$ADDR)" >> "$GITHUB_STEP_SUMMARY"
+          ADDR=$(python3 -c 'import json; print(json.load(open("deployments/base-sepolia.json"))["JourneyPass"])')
+          {
+            echo "### JourneyPass deployed on Base Sepolia"
+            echo "- Contract: [$ADDR](https://sepolia.basescan.org/address/$ADDR)"
+            echo "- Record: \`deployments/base-sepolia.json\` (validated on-chain)"
+          } >> "$GITHUB_STEP_SUMMARY"
           git config user.name "journey-deploy-bot"
           git config user.email "actions@users.noreply.github.com"
           git add deployments/base-sepolia.json web/deployment.json
-          git commit -m "Record Base Sepolia JourneyPass deployment" && git push || true
+          git commit -m "Record Base Sepolia JourneyPass deployment"
+          if ! git push; then
+            echo "::warning::Could not push the deployment record (branch protected?). Download the 'base-sepolia-deployment' artifact from this run and commit deployments/base-sepolia.json by pull request."
+          fi

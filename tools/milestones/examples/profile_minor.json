@@ -1,0 +1,10 @@
+{
+  "_notice": "FICTIONAL test profile of a minor. Must always be rejected.",
+  "schema_version": 1,
+  "talent_id": "FICT-T-002",
+  "display_name": "Fictional Youth Player",
+  "category": "athletics",
+  "level": "local",
+  "wallet": "0x00000000000000000000000000000000000000b2",
+  "date_of_birth": "2010-08-01"
+}
