@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://sepolia.base.org https://cdn.jsdelivr.net; img-src 'self' data: https:; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Scout Nodes · Talent Token</title>
+<meta name="description" content="The Talent Token Scout Network: 5,000 node licences for scouting, nominating and voting. No yield, no revenue share. Not on sale: testnet pilot.">
+<meta name="theme-color" content="#0b3a26">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3a26'/%3E%3Cpath d='M16 6l2.8 6 6.6.8-4.9 4.5 1.3 6.5L16 20.6l-5.8 3.2 1.3-6.5-4.9-4.5 6.6-.8z' fill='%23f5c542'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner pilot" role="note"><strong>Testnet pilot.</strong> Everything runs on the Base Sepolia test network. Nothing is for sale, and nothing here is an investment.</div>
+<header class="site-nav"><div class="wrap">
+  <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#f5c542" stroke-width="3"/><path d="M16 7l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="#f5c542"/></svg><span>Talent Token</span></a>
+  <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="pass.html">Journey Pass</a></li><li><a href="talents.html">Talents</a></li><li><a href="nodes.html" aria-current="page">Scout Nodes</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="band hero" aria-labelledby="h1"><div class="wrap grid">
+  <div>
+    <span class="eyebrow">Scout Network</span>
+    <h1 id="h1">5,000 Scout Nodes. Not one more.</h1>
+    <p class="lede">A Scout Node is a licence to take part in finding and checking talent: to nominate people and to vote. It is a role in the community, not an investment.</p>
+  </div>
+  <div class="callout" role="note">
+    <strong>Not on sale: testnet pilot</strong>
+    <p>No Scout Nodes are being sold. The sale stays switched off until an outside security audit and a legal review are complete. Join the waitlist to hear about the pilot.</p>
+    <p><a class="btn primary small" href="mailto:andresports17@gmail.com?subject=Scout%20Node%20waitlist&amp;body=Please%20add%20me%20to%20the%20Talent%20Token%20Scout%20Node%20waitlist.">Join the waitlist by email</a></p>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="doH"><div class="wrap grid2">
+  <article class="card yes">
+    <h2 id="doH">What a node does</h2>
+    <ul class="checks">
+      <li><b>Scout:</b> look for gifted adults in the five talent categories.</li>
+      <li><b>Nominate:</b> put a talent forward for the community to consider.</li>
+      <li><b>Vote on nominations:</b> one vote per node decides who moves on to the ID check.</li>
+      <li><b>Vote on milestone releases:</b> approve or refuse releasing a talent's support funds when a milestone is proven. Released funds go to the talent, never to voters.</li>
+    </ul>
+  </article>
+  <article class="card no">
+    <h2>What a node is not</h2>
+    <ul class="checks crosses">
+      <li>No yield, interest or staking rewards.</li>
+      <li>No revenue share from the project.</li>
+      <li>No share of any talent's wages, transfer fees, prize money, sponsorships or royalties.</li>
+      <li>No promise that a node will be worth anything to anyone else. There is no buyback.</li>
+      <li>Not a share, a security or an investment product.</li>
+    </ul>
+  </article>
+</div></section>
+
+<section class="band soft" aria-labelledby="codeH"><div class="wrap grid2">
+  <div class="prose">
+    <h2 id="codeH">What the code does</h2>
+    <p>These are the rules written into the NodeLicense contract, described in plain words.</p>
+    <ul>
+      <li><b>Hard cap of 5,000.</b> It is a constant in the code and cannot be raised.</li>
+      <li><b>Step pricing in USDC.</b> Each node's price is set by its number: <code>$500 + $100 × floor((node number − 1) ÷ 100)</code>. Nodes 1–100 are $500, nodes 101–200 are $600, and so on up to $5,400 for nodes 4,901–5,000. This is a sale schedule for new nodes. It says nothing about what an existing node is worth.</li>
+      <li><b>Paused at launch.</b> The sale starts switched off. Prices can only be changed while it is off.</li>
+      <li><b>ID-checked buyers only.</b> A wallet must pass the KYC check (Coinbase Verifications, or a manual backup) to buy or receive a node.</li>
+      <li><b>Wallet cap.</b> At most 10 nodes per wallet by default (the admin can adjust this).</li>
+      <li><b>Locked transfers.</b> Nodes cannot be transferred until the admin turns transfers on, a one-way switch. Even then, only to ID-checked wallets.</li>
+      <li><b>Fair voting.</b> One vote per node, recorded per node, so a node cannot vote twice even if it changes hands. Only nodes that existed when a vote opened can take part. Default: 3-day vote, 20% quorum, and yes must beat no.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Price per node, by batch of 100</h3>
+    <p class="mute">Shown for transparency only. Nothing is on sale.</p>
+    <details>
+      <summary>Show all 50 price steps</summary>
+      <div class="table-wrap"><table>
+        <caption class="sr-only">NodeLicense price per node for each batch of 100 nodes</caption>
+        <thead><tr><th scope="col">Node numbers</th><th scope="col" class="num">Price per node (USDC)</th></tr></thead>
+        <tbody>
+<tr><td>1 – 100</td><td class="num">$500</td></tr>
+<tr><td>101 – 200</td><td class="num">$600</td></tr>
+<tr><td>201 – 300</td><td class="num">$700</td></tr>
+<tr><td>301 – 400</td><td class="num">$800</td></tr>
+<tr><td>401 – 500</td><td class="num">$900</td></tr>
+<tr><td>501 – 600</td><td class="num">$1,000</td></tr>
+<tr><td>601 – 700</td><td class="num">$1,100</td></tr>
+<tr><td>701 – 800</td><td class="num">$1,200</td></tr>
+<tr><td>801 – 900</td><td class="num">$1,300</td></tr>
+<tr><td>901 – 1,000</td><td class="num">$1,400</td></tr>
+<tr><td>1,001 – 1,100</td><td class="num">$1,500</td></tr>
+<tr><td>1,101 – 1,200</td><td class="num">$1,600</td></tr>
+<tr><td>1,201 – 1,300</td><td class="num">$1,700</td></tr>
+<tr><td>1,301 – 1,400</td><td class="num">$1,800</td></tr>
+<tr><td>1,401 – 1,500</td><td class="num">$1,900</td></tr>
+<tr><td>1,501 – 1,600</td><td class="num">$2,000</td></tr>
+<tr><td>1,601 – 1,700</td><td class="num">$2,100</td></tr>
+<tr><td>1,701 – 1,800</td><td class="num">$2,200</td></tr>
+<tr><td>1,801 – 1,900</td><td class="num">$2,300</td></tr>
+<tr><td>1,901 – 2,000</td><td class="num">$2,400</td></tr>
+<tr><td>2,001 – 2,100</td><td class="num">$2,500</td></tr>
+<tr><td>2,101 – 2,200</td><td class="num">$2,600</td></tr>
+<tr><td>2,201 – 2,300</td><td class="num">$2,700</td></tr>
+<tr><td>2,301 – 2,400</td><td class="num">$2,800</td></tr>
+<tr><td>2,401 – 2,500</td><td class="num">$2,900</td></tr>
+<tr><td>2,501 – 2,600</td><td class="num">$3,000</td></tr>
+<tr><td>2,601 – 2,700</td><td class="num">$3,100</td></tr>
+<tr><td>2,701 – 2,800</td><td class="num">$3,200</td></tr>
+<tr><td>2,801 – 2,900</td><td class="num">$3,300</td></tr>
+<tr><td>2,901 – 3,000</td><td class="num">$3,400</td></tr>
+<tr><td>3,001 – 3,100</td><td class="num">$3,500</td></tr>
+<tr><td>3,101 – 3,200</td><td class="num">$3,600</td></tr>
+<tr><td>3,201 – 3,300</td><td class="num">$3,700</td></tr>
+<tr><td>3,301 – 3,400</td><td class="num">$3,800</td></tr>
+<tr><td>3,401 – 3,500</td><td class="num">$3,900</td></tr>
+<tr><td>3,501 – 3,600</td><td class="num">$4,000</td></tr>
+<tr><td>3,601 – 3,700</td><td class="num">$4,100</td></tr>
+<tr><td>3,701 – 3,800</td><td class="num">$4,200</td></tr>
+<tr><td>3,801 – 3,900</td><td class="num">$4,300</td></tr>
+<tr><td>3,901 – 4,000</td><td class="num">$4,400</td></tr>
+<tr><td>4,001 – 4,100</td><td class="num">$4,500</td></tr>
+<tr><td>4,101 – 4,200</td><td class="num">$4,600</td></tr>
+<tr><td>4,201 – 4,300</td><td class="num">$4,700</td></tr>
+<tr><td>4,301 – 4,400</td><td class="num">$4,800</td></tr>
+<tr><td>4,401 – 4,500</td><td class="num">$4,900</td></tr>
+<tr><td>4,501 – 4,600</td><td class="num">$5,000</td></tr>
+<tr><td>4,601 – 4,700</td><td class="num">$5,100</td></tr>
+<tr><td>4,701 – 4,800</td><td class="num">$5,200</td></tr>
+<tr><td>4,801 – 4,900</td><td class="num">$5,300</td></tr>
+<tr><td>4,901 – 5,000</td><td class="num">$5,400</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="faqH"><div class="wrap prose">
+  <h2 id="faqH">Questions</h2>
+  <details><summary>Why do later nodes cost more?</summary><p>It is how the owner chose to schedule the sale of new nodes. It does not mean an existing node gains value, and there is no market or buyback.</p></details>
+  <details><summary>Can I earn from a talent I scouted?</summary><p>No. Nothing in Talent Token pays scouts, node holders or supporters from a talent's career earnings.</p></details>
+  <details><summary>When will nodes be available?</summary><p>Not before an outside security audit, a legal review and the owner's go-ahead. Join the waitlist and we will let you know.</p></details>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div><b>Talent Token</b><p>Helping people find, verify and follow gifted adults on their journey. A Global Lions and Andre Soccer Academy project led by Prophet Kerceus André.</p>
+  <p>Contact: <a href="mailto:andresports17@gmail.com">andresports17@gmail.com</a> · <a href="tel:+15616575446">+1 561 657 5446</a></p></div>
+  <div><b>Explore</b><ul><li><a href="pass.html">Journey Pass</a></li><li><a href="pass.html?demo=1">Fictional demo</a></li><li><a href="talents.html">Talents</a></li><li><a href="nodes.html">Scout Nodes</a></li></ul></div>
+  <div><b>The fine print</b><ul><li><a href="privacy.html">Privacy notice</a></li><li><a href="terms.html">Testnet terms</a></li></ul></div>
+  <p class="legal">Base Sepolia test network pilot. Test tokens have no value. Not an offer of securities, not an investment and no share of any talent's earnings. Drafts pending review by counsel.</p>
+</div></footer>
+</body>
+</html>

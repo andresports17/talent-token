@@ -2,7 +2,7 @@
 
 A free, non-transferable pass. A supporter claims it, then follows a fictional athlete's milestones
 as an admin proposes them and an independent verifier marks them Verified or Rejected.
-Contract: `src/JourneyPass.sol`. Website: `web/index.html`. Tests: `test/JourneyPass.t.sol`.
+Contract: `src/JourneyPass.sol`. Website: `web/pass.html`. Tests: `test/JourneyPass.t.sol`.
 
 ## Roles
 | Role | Can do | Cannot do |

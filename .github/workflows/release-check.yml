@@ -1,0 +1,48 @@
+name: release-check
+
+# Tests the release tools and validates every committed deployment record (offline).
+on:
+  push:
+    paths:
+      - "deployments/**"
+      - "tools/release/**"
+      - ".github/workflows/release-check.yml"
+      - ".github/workflows/deploy-journey-demo.yml"
+      - ".github/workflows/pages.yml"
+  pull_request:
+    paths:
+      - "deployments/**"
+      - "tools/release/**"
+      - ".github/workflows/release-check.yml"
+      - ".github/workflows/deploy-journey-demo.yml"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: python3 -m pip install --quiet pytest
+      - name: Release tool tests
+        run: python3 -m pytest tools/release -q
+      - name: Validate deployment records (offline)
+        run: |
+          shopt -s nullglob
+          files=()
+          for f in deployments/*.json; do
+            case "$f" in *.schema.json) continue ;; esac
+            files+=("$f")
+          done
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No deployment records committed yet."
+            exit 0
+          fi
+          python3 tools/release/manifest.py "${files[@]}"

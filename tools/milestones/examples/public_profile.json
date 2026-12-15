@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "talent_ref": "FICT-T-001",
+  "display_name": "Fictional Striker",
+  "category": "athletics",
+  "level": "regional",
+  "country": "US",
+  "headline": "FICTIONAL demo athlete - forward",
+  "bio": "FICTIONAL profile used for testing. Scored 21 goals in the 2025 season.",
+  "links": [{"label": "Highlights", "url": "https://example.org/fictional-highlights"}],
+  "milestones": [
+    {"title": "FICTIONAL: 20+ league goals", "category": "athletics", "status": "proposed",
+     "achieved_on": "2025-11", "proof_uri": "ipfs://bafyfictionalproofcid",
+     "proof_hash": "0x0000000000000000000000000000000000000000000000000000000000000001"}
+  ]
+}
